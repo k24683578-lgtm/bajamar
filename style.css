@@ -119,6 +119,7 @@ dialog .btn { margin-top: 22px; }
 .timeline li:nth-child(odd).big .side { grid-column: 1; grid-row: 1; }
 .timeline .side { min-width: 0; }
 .step p { white-space: pre-line; }
+.card.step { width: fit-content; min-width: min(260px, 100%); max-width: 100%; }
 .big h3 { font-size: clamp(1.5rem, 2.6vw, 2rem); font-weight: 900; }
 .big p { font-size: 1.15rem; }
 .big .icon { width: 104px; height: 90px; object-fit: contain; object-position: 0 50%; margin-bottom: 10px; }
@@ -171,8 +172,9 @@ figcaption { margin-top: 16px; text-align: center; font-weight: 500; }
   .anim .reveal { opacity: 1; transform: none; transition: none; }
 }
 
-/* 電腦版：文字在左邊的冒險，靠右貼近時間軸 */
+/* 電腦版：左邊的內容靠右，貼近時間軸 */
 @media (min-width: 901px) {
+  .timeline li:nth-child(1) .step, .timeline li:nth-child(6) .step { justify-self: end; }
   .timeline li:nth-child(even).big .step { text-align: right; }
   .timeline li:nth-child(even).big .icon { margin-left: auto; object-position: 100% 50%; }
 }
