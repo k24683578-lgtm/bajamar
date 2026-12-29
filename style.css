@@ -171,6 +171,11 @@ figcaption { margin-top: 16px; text-align: center; font-weight: 500; }
   .anim .reveal { opacity: 1; transform: none; transition: none; }
 }
 
+/* 電腦版：文字在左邊的冒險，靠右貼近時間軸 */
+@media (min-width: 901px) {
+  .timeline li:nth-child(even).big .step { text-align: right; }
+  .timeline li:nth-child(even).big .icon { margin-left: auto; object-position: 100% 50%; }
+}
 @media (max-width: 1240px) {
   .burger { display: block; }
   .langs { margin-left: auto; }
