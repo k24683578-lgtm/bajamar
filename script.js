@@ -18,7 +18,7 @@
     document.querySelector('meta[name="description"]').content = t["meta.desc"];
     document.querySelector('meta[property="og:title"]').content = t["meta.title"];
     document.querySelector('meta[property="og:description"]').content = t["meta.desc"];
-    $$("[data-i18n]").forEach((el) => { el.textContent = t[el.dataset.i18n]; });
+    $$("[data-i18n]").forEach((el) => { el.textContent = t[el.dataset.i18n].replaceAll("|", "\u200B"); });
     $$("[data-alt]").forEach((el) => { el.alt = t[el.dataset.alt]; });
     $$("[data-label]").forEach((el) => el.setAttribute("aria-label", t[el.dataset.label]));
     $$("[data-lang]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));

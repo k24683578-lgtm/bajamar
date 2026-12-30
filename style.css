@@ -41,8 +41,10 @@ section { padding: 84px 0; position: relative; }
 .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(16, 32, 58, .82), rgba(16, 32, 58, .66) 32%, rgba(16, 32, 58, 0) 62%), linear-gradient(180deg, rgba(16, 32, 58, 0) 40%, rgba(16, 32, 58, .6) 72%, rgba(16, 32, 58, .8)); }
 .hero-text { z-index: 1; padding: 280px 0 44px; color: #fff; text-shadow: 0 1px 8px rgba(16, 32, 58, .75); }
 .hero-text .btn { text-shadow: none; }
-/* 中文只在標點後斷行 */
-h1:lang(zh) { word-break: keep-all; overflow-wrap: anywhere; }
+/* 中文只在標點和 i18n.js 裡的 | 記號斷行，不把詞拆開 */
+body:lang(zh) { word-break: keep-all; overflow-wrap: break-word; }
+p, dd { text-wrap: pretty; }
+dd, .safe p { text-wrap: balance; }
 .hero h1 { color: #fff; font-size: clamp(2.1rem, 5vw, 3.7rem); font-weight: 900; max-width: 17em; }
 .place { font-weight: 500; margin: 0 0 12px; }
 .sub { font-size: clamp(1.2rem, 2.4vw, 1.6rem); font-weight: 700; }
