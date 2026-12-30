@@ -58,6 +58,30 @@
   menu.addEventListener("click", (e) => { if (e.target.closest("a")) toggle(false); });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") toggle(false); });
 
+  // 導覽列的預約按鈕：內容裡的大按鈕都看不到時才出現
+  const nav = document.querySelector(".nav");
+  const navBook = nav.querySelector("[data-book]");
+  if ("IntersectionObserver" in window) {
+    const seen = new Set();
+    let watcher, navHeight;
+    const watch = () => {
+      if (nav.offsetHeight === navHeight) return;
+      navHeight = nav.offsetHeight;
+      if (watcher) watcher.disconnect();
+      seen.clear();
+      // 扣掉導覽列的高度，被它蓋住的按鈕算看不到
+      watcher = new IntersectionObserver((entries) => {
+        entries.forEach((e) => (e.isIntersecting ? seen.add(e.target) : seen.delete(e.target)));
+        navBook.classList.toggle("away", seen.size > 0);
+      }, { rootMargin: `-${navHeight}px 0px 0px 0px` });
+      $$("main [data-book]").forEach((b) => watcher.observe(b));
+    };
+    watch();
+    window.addEventListener("resize", watch);
+  } else {
+    navBook.classList.remove("away");
+  }
+
   // 捲動淡入
   if ("IntersectionObserver" in window) {
     document.documentElement.classList.add("anim");
